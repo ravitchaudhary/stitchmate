@@ -1,0 +1,58 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  --color-brand-50: #f1f5fb;
+  --color-brand-100: #dde7f5;
+  --color-brand-200: #bccfea;
+  --color-brand-300: #8dabd9;
+  --color-brand-400: #5a83c2;
+  --color-brand-500: #3a63a8;
+  --color-brand-600: #2c4d8a;
+  --color-brand-700: #243f70;
+  --color-brand-800: #1b3055;
+  --color-brand-900: #14233f;
+  --color-brand-950: #0c1629;
+
+  --color-gold-400: #dcae5d;
+  --color-gold-500: #c8963e;
+  --color-gold-600: #a97a2c;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 4px 8px -4px rgb(16 24 40 / 0.08);
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased font-sans; }
+::selection { background: var(--color-brand-200); }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-brand-700 text-white shadow-sm hover:bg-brand-800 active:bg-brand-900; }
+  .btn-gold { @apply bg-gold-500 text-white shadow-sm hover:bg-gold-600; }
+  .btn-secondary { @apply border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50; }
+  .btn-danger { @apply bg-rose-600 text-white hover:bg-rose-700; }
+  .btn-ghost { @apply text-slate-600 hover:bg-slate-100; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-slate-100; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-card; }
+  .th { @apply whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .td { @apply px-4 py-3 text-sm text-slate-700; }
+}
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+.fade-in { animation: fade .18s ease-out; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media print {
+  html, body, #root { height: auto !important; background: #fff !important; }
+  main { overflow: visible !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+  .scroll-thin { max-height: none !important; overflow: visible !important; }
+}
